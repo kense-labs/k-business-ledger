@@ -1,6 +1,6 @@
 # k-business-ledger
 
-K1882 · 复式记账模型 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1882 · 复式记账模型 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 复式记账总账过账引擎，严格强制借贷平衡 (debit == credit) 与交易 ID 幂等去重，重放同一笔凭证绝不重复变动余额。
 
@@ -11,7 +11,7 @@ K1882 · 复式记账模型 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import business_ledger;`：
 
 ```sh
-k add kense-labs/k-business-ledger --version "^0.1.0"
+k add kense-labs/k-business-ledger --version "^0.1.1"
 k lock
 k audit
 ```

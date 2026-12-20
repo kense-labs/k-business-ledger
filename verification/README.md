@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `3f8920393acd1cd7a3117321c43fd4b312d5721c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2f0d6e540884610fdd34b2089f016dcbcef1c81e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为复式记账总账过账引擎，严格强制借贷平衡 (debit == credit) 与交易 ID 幂等去重，重放同一笔凭证绝不重复变动余额。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 2 个，为假的有 14 个。
 - 输入边界为借贷平衡/失衡与重复交易 ID 重放共 16 组复式记账验证。
-- 契约文件 SHA-256 为 `5b1c066fc3e37b8484f524ea5c638104d3033cbe85ccc30343ae496f8525140d`。
+- 契约文件 SHA-256 为 `a46623017b14c26a208abe83ab732d66ab9a5dce49885190c26f1ac1b961dec4`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if core::seen_tx(led.tx_ids[..], led.tx_count, tx_id) {` 改为 `    if false {` 后，第 4 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if business_ledger_core::seen_tx(led.tx_ids[..], led.tx_count, tx_id) {` 改为 `    if false {` 后，第 4 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
