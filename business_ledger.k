@@ -1,7 +1,7 @@
 namespace business_ledger;
 
 import std;
-import .internal.core;
+import .internal.business_ledger_core;
 
 struct Ledger {
     tx_count:   i64     = 0,
@@ -32,7 +32,7 @@ fn post_entries(led: Ledger&, tx_id: i64, debit: i64, credit: i64) -> PostResult
     if debit != credit {
         return PostResult { ok: false, rc: 2, debit_bal: led.debit_bal, credit_bal: led.credit_bal };
     }
-    if core::seen_tx(led.tx_ids[..], led.tx_count, tx_id) {
+    if business_ledger_core::seen_tx(led.tx_ids[..], led.tx_count, tx_id) {
         return PostResult { ok: false, rc: 3, debit_bal: led.debit_bal, credit_bal: led.credit_bal };
     }
     if led.tx_count >= 16 {

@@ -1,4 +1,4 @@
-namespace core;
+namespace business_ledger_core;
 
 import std;
 
