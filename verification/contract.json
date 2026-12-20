@@ -1,0 +1,8 @@
+{
+  "scope": "复式记账总账过账引擎，严格强制借贷平衡 (debit == credit) 与交易 ID 幂等去重，重放同一笔凭证绝不重复变动余额。",
+  "domain": "借贷平衡/失衡与重复交易 ID 重放共 16 组复式记账验证。",
+  "mutant": [
+    "    if core::seen_tx(led.tx_ids[..], led.tx_count, tx_id) {",
+    "    if false {"
+  ]
+}
